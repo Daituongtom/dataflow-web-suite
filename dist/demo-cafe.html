@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mộc Coffee &amp; Tea — Menu QR Đặt Món</title>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #faf7f2;
+      --card: #ffffff;
+      --brown: #4a2c18;
+      --accent: #c46d2d;
+      --text: #26180e;
+      --muted: #7a6658;
+      --border: #ede3d8;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Be Vietnam Pro', system-ui, sans-serif;
+      background: var(--bg); color: var(--text);
+      padding-bottom: 100px;
+    }
+    .app { max-width: 480px; margin: 0 auto; min-height: 100vh; background: var(--bg); }
+    .topbar {
+      background: linear-gradient(135deg, #3c2110, #6d3d1f);
+      color: #fff; padding: 20px 18px 26px;
+      border-bottom-left-radius: 24px; border-bottom-right-radius: 24px;
+    }
+    .back-link {
+      display: inline-block; font-size: 0.8rem; color: rgba(255,255,255,0.8);
+      text-decoration: none; margin-bottom: 12px;
+      background: rgba(255,255,255,0.12); padding: 4px 10px; border-radius: 999px;
+    }
+    .shop-name { font-size: 1.45rem; font-weight: 800; }
+    .shop-meta { font-size: 0.84rem; opacity: 0.86; margin-top: 4px; }
+    .cats {
+      display: flex; gap: 8px; overflow-x: auto; padding: 16px 16px 8px;
+      scrollbar-width: none;
+    }
+    .cats::-webkit-scrollbar { display: none; }
+    .cat-btn {
+      white-space: nowrap; border: 1px solid var(--border); background: #fff;
+      color: var(--muted); padding: 8px 14px; border-radius: 999px;
+      font-weight: 600; font-size: 0.85rem; cursor: pointer;
+    }
+    .cat-btn.active { background: var(--brown); color: #fff; border-color: var(--brown); }
+    .list { padding: 8px 16px; display: flex; flex-direction: column; gap: 12px; }
+    .item {
+      background: var(--card); border: 1px solid var(--border); border-radius: 16px;
+      padding: 14px; display: flex; align-items: center; gap: 14px;
+      box-shadow: 0 2px 10px rgba(74,44,24,0.04);
+    }
+    .thumb {
+      width: 66px; height: 66px; border-radius: 14px; flex-shrink: 0;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.8rem; background: #f5ebe0;
+    }
+    .info { flex: 1; }
+    .info h3 { font-size: 0.98rem; font-weight: 700; }
+    .info p { font-size: 0.8rem; color: var(--muted); margin: 2px 0 6px; }
+    .price { font-weight: 800; color: var(--accent); font-size: 0.95rem; }
+    .qty-box { display: flex; align-items: center; gap: 8px; }
+    .qty-btn {
+      width: 30px; height: 30px; border-radius: 10px; border: none;
+      background: var(--brown); color: #fff; font-size: 1.05rem; font-weight: 700;
+      cursor: pointer; display: flex; align-items: center; justify-content: center;
+    }
+    .qty-btn.minus { background: #efe4d8; color: var(--brown); }
+    .qty-val { font-weight: 700; min-width: 18px; text-align: center; font-size: 0.92rem; }
+
+    /* Cart bar */
+    .cart-bar {
+      position: fixed; bottom: 16px; left: 50%; transform: translateX(-50%);
+      width: calc(100% - 32px); max-width: 448px;
+      background: var(--brown); color: #fff; border-radius: 18px;
+      padding: 14px 18px; display: none; align-items: center; justify-content: space-between;
+      box-shadow: 0 12px 30px rgba(74,44,24,0.32); cursor: pointer;
+    }
+    .cart-bar.show { display: flex; }
+    .cart-left { font-size: 0.88rem; }
+    .cart-total { font-size: 1.05rem; font-weight: 800; }
+    .cart-cta {
+      background: var(--accent); padding: 9px 16px; border-radius: 12px;
+      font-weight: 700; font-size: 0.88rem;
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed; inset: 0; background: rgba(0,0,0,0.55);
+      display: none; align-items: flex-end; justify-content: center; z-index: 30;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      width: 100%; max-width: 480px; background: #fff;
+      border-top-left-radius: 24px; border-top-right-radius: 24px;
+      padding: 22px 18px 28px; max-height: 85vh; overflow-y: auto;
+    }
+    .modal h2 { font-size: 1.15rem; margin-bottom: 14px; }
+    .order-line {
+      display: flex; justify-content: space-between; padding: 8px 0;
+      border-bottom: 1px dashed var(--border); font-size: 0.9rem;
+    }
+    .field { margin-top: 12px; }
+    .field label { display: block; font-size: 0.82rem; font-weight: 600; margin-bottom: 5px; color: var(--muted); }
+    .field input {
+      width: 100%; padding: 11px 12px; border-radius: 12px;
+      border: 1px solid var(--border); font-family: inherit; font-size: 0.92rem;
+    }
+    .modal-actions { display: flex; gap: 10px; margin-top: 18px; }
+    .btn-full {
+      flex: 1; padding: 13px; border-radius: 12px; border: none;
+      font-weight: 700; font-family: inherit; cursor: pointer; font-size: 0.92rem;
+    }
+    .btn-order { background: var(--accent); color: #fff; }
+    .btn-close { background: #f2ebe3; color: var(--brown); flex: 0.45; }
+    .toast {
+      position: fixed; top: 20px; left: 50%; transform: translateX(-50%);
+      background: #14532d; color: #fff; padding: 10px 18px; border-radius: 999px;
+      font-size: 0.86rem; font-weight: 600; display: none; z-index: 50;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.25);
+    }
+    .toast.show { display: block; }
+  </style>
+</head>
+<body>
+  <div class="toast" id="toast">Đã sao chép đơn hàng! Dán vào Zalo quán để gửi nhé.</div>
+  <div class="app">
+    <div class="topbar">
+      <a href="index.html" class="back-link">← Quay lại WebMini 24H</a>
+      <div class="shop-name">Mộc Coffee &amp; Tea</div>
+      <div class="shop-meta">● Đang mở cửa (07:00 – 22:30) • Freeship bán kính 2km</div>
+    </div>
+
+    <div class="cats" id="cats"></div>
+    <div class="list" id="menuList"></div>
+  </div>
+
+  <div class="cart-bar" id="cartBar" onclick="openModal()">
+    <div class="cart-left">
+      <div id="cartCount">0 món đã chọn</div>
+      <div class="cart-total" id="cartTotal">0đ</div>
+    </div>
+    <div class="cart-cta">Gửi Đơn Ngay →</div>
+  </div>
+
+  <div class="modal-backdrop" id="modalBackdrop">
+    <div class="modal">
+      <h2>Xác Nhận Đơn Hàng</h2>
+      <div id="orderSummary"></div>
+      <div class="field">
+        <label>Số bàn hoặc Địa chỉ giao hàng</label>
+        <input id="customerAddr" placeholder="VD: Bàn số 5 hoặc 123 Nguyễn Trãi..." />
+      </div>
+      <div class="field">
+        <label>Ghi chú (ít đá, ít đường, thêm trân châu...)</label>
+        <input id="customerNote" placeholder="VD: 50% đường, ít đá" />
+      </div>
+      <div class="modal-actions">
+        <button class="btn-full btn-close" onclick="closeModal()">Đóng</button>
+        <button class="btn-full btn-order" onclick="submitOrder()">Copy Đơn &amp; Mở Zalo</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const ITEMS = [
+      { id: 1, cat: 'Cà Phê', icon: '☕', name: 'Cà Phê Muối Kem Béo', desc: 'Đậm vị phin truyền thống, lớp kem muối mịn', price: 32000 },
+      { id: 2, cat: 'Cà Phê', icon: '🧊', name: 'Bạc Xỉu 3 Tầng', desc: 'Sữa đặc, sữa tươi đánh bọt, espresso', price: 29000 },
+      { id: 3, cat: 'Cà Phê', icon: '🥥', name: 'Cà Phê Cốt Dừa Đá Xay', desc: 'Thơm béo cốt dừa Bến Tre mát lạnh', price: 38000 },
+      { id: 4, cat: 'Trà Trái Cây', icon: '🍑', name: 'Trà Đào Cam Sả', desc: 'Đào ngâm giòn ngọt, sả tươi thơm dịu', price: 35000 },
+      { id: 5, cat: 'Trà Trái Cây', icon: '🍓', name: 'Trà Dâu Tằm Đắc Lắc', desc: 'Chua ngọt tự nhiên, giải nhiệt cực đã', price: 36000 },
+      { id: 6, cat: 'Trà Sữa', icon: '🧋', name: 'Trà Sữa Ô Long Nướng', desc: 'Tặng kèm trân châu đường đen dẻo dai', price: 35000 },
+      { id: 7, cat: 'Bánh Ngọt', icon: '🥐', name: 'Croissant Trứng Muối', desc: 'Vỏ giòn rụm, nhân sốt trứng muối tan chảy', price: 32000 },
+    ];
+    const CATS = ['Tất Cả', 'Cà Phê', 'Trà Trái Cây', 'Trà Sữa', 'Bánh Ngọt'];
+    let activeCat = 'Tất Cả';
+    const cart = {};
+
+    const fmt = n => n.toLocaleString('vi-VN') + 'đ';
+
+    function renderCats() {
+      document.getElementById('cats').innerHTML = CATS.map(c =>
+        `<button class="cat-btn ${c === activeCat ? 'active' : ''}" onclick="setCat('${c}')">${c}</button>`
+      ).join('');
+    }
+    function setCat(c) { activeCat = c; renderCats(); renderMenu(); }
+
+    function renderMenu() {
+      const filtered = activeCat === 'Tất Cả' ? ITEMS : ITEMS.filter(i => i.cat === activeCat);
+      document.getElementById('menuList').innerHTML = filtered.map(item => {
+        const q = cart[item.id] || 0;
+        return `
+          <div class="item">
+            <div class="thumb">${item.icon}</div>
+            <div class="info">
+              <h3>${item.name}</h3>
+              <p>${item.desc}</p>
+              <div class="price">${fmt(item.price)}</div>
+            </div>
+            <div class="qty-box">
+              ${q > 0 ? `<button class="qty-btn minus" onclick="chg(${item.id},-1)">−</button><span class="qty-val">${q}</span>` : ''}
+              <button class="qty-btn" onclick="chg(${item.id},1)">+</button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function chg(id, delta) {
+      cart[id] = Math.max(0, (cart[id] || 0) + delta);
+      if (cart[id] === 0) delete cart[id];
+      renderMenu();
+      updateCartBar();
+    }
+
+    function updateCartBar() {
+      let count = 0, total = 0;
+      for (const [id, q] of Object.entries(cart)) {
+        const it = ITEMS.find(i => i.id == id);
+        count += q; total += it.price * q;
+      }
+      document.getElementById('cartCount').textContent = `${count} món đã chọn`;
+      document.getElementById('cartTotal').textContent = fmt(total);
+      document.getElementById('cartBar').classList.toggle('show', count > 0);
+    }
+
+    function openModal() {
+      let html = '', total = 0;
+      for (const [id, q] of Object.entries(cart)) {
+        const it = ITEMS.find(i => i.id == id);
+        total += it.price * q;
+        html += `<div class="order-line"><span>${q}x ${it.name}</span><strong>${fmt(it.price * q)}</strong></div>`;
+      }
+      html += `<div class="order-line" style="border:none;font-weight:800;font-size:1rem;padding-top:12px;"><span>Tổng cộng</span><span style="color:var(--accent)">${fmt(total)}</span></div>`;
+      document.getElementById('orderSummary').innerHTML = html;
+      document.getElementById('modalBackdrop').classList.add('open');
+    }
+
+    function closeModal() {
+      document.getElementById('modalBackdrop').classList.remove('open');
+    }
+
+    function submitOrder() {
+      const addr = document.getElementById('customerAddr').value || 'Tại quán';
+      const note = document.getElementById('customerNote').value || 'Không có';
+      let lines = ['ĐƠN MỘC COFFEE & TEA:'];
+      let total = 0;
+      for (const [id, q] of Object.entries(cart)) {
+        const it = ITEMS.find(i => i.id == id);
+        total += it.price * q;
+        lines.push(`- ${q}x ${it.name} (${fmt(it.price * q)})`);
+      }
+      lines.push(`Tổng: ${fmt(total)}`);
+      lines.push(`Bàn/Địa chỉ: ${addr}`);
+      lines.push(`Ghi chú: ${note}`);
+      navigator.clipboard?.writeText(lines.join('\n'));
+      closeModal();
+      const t = document.getElementById('toast');
+      t.classList.add('show');
+      setTimeout(() => t.classList.remove('show'), 3200);
+    }
+
+    renderCats();
+    renderMenu();
+  </script>
+</body>
+</html>
