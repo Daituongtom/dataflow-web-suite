@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TM Finance 2026 — Bộ Google Sheets Quản Lý Chi Tiêu &amp; Tiết Kiệm (49K)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #07111a;
+      --surface: #0f1d2b;
+      --surface-2: #16283b;
+      --border: rgba(255,255,255,0.09);
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --green: #10b981;
+      --green-2: #34d399;
+      --blue: #38bdf8;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Be Vietnam Pro', system-ui, sans-serif;
+      background: radial-gradient(circle at 20% 0%, rgba(16,185,129,0.16), transparent 42%),
+                  radial-gradient(circle at 80% 10%, rgba(56,189,248,0.14), transparent 40%),
+                  var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    .wrap { max-width: 960px; margin: 0 auto; padding: 24px 18px 64px; }
+    .topbar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 42px; }
+    .brand { font-weight: 800; font-size: 1.1rem; display: flex; align-items: center; gap: 10px; }
+    .dot { width: 10px; height: 10px; border-radius: 999px; background: var(--green-2); box-shadow: 0 0 12px var(--green-2); }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 13px 24px; border-radius: 14px; font-weight: 700; font-size: 0.96rem;
+      text-decoration: none; transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+    .btn-buy {
+      background: linear-gradient(135deg, var(--green), #059669);
+      color: #fff; box-shadow: 0 10px 28px rgba(16,185,129,0.32);
+    }
+    .btn-buy:hover { transform: translateY(-2px); box-shadow: 0 14px 34px rgba(16,185,129,0.45); }
+    .btn-ghost { background: var(--surface); border: 1px solid var(--border); color: var(--text); }
+
+    .hero { text-align: center; margin-bottom: 48px; }
+    .pill {
+      display: inline-block; padding: 6px 14px; border-radius: 999px;
+      background: rgba(16,185,129,0.14); border: 1px solid rgba(16,185,129,0.35);
+      color: var(--green-2); font-size: 0.84rem; font-weight: 700; margin-bottom: 18px;
+    }
+    h1 { font-size: clamp(1.9rem, 4.5vw, 3rem); font-weight: 800; line-height: 1.18; margin-bottom: 16px; }
+    .hero p { color: var(--muted); max-width: 640px; margin: 0 auto 28px; font-size: 1.04rem; }
+    .price-row { display: flex; align-items: center; justify-content: center; gap: 14px; margin-bottom: 22px; }
+    .old-price { text-decoration: line-through; color: var(--muted); font-size: 1.1rem; }
+    .new-price { font-size: 2.2rem; font-weight: 800; color: var(--green-2); }
+    .actions { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; }
+
+    /* Mockup preview */
+    .preview-card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 20px; padding: 22px; margin-bottom: 42px;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.35);
+    }
+    .kpi-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 18px; }
+    .kpi { background: var(--surface-2); border: 1px solid var(--border); border-radius: 14px; padding: 14px; }
+    .kpi-lbl { font-size: 0.76rem; color: var(--muted); }
+    .kpi-val { font-size: 1.25rem; font-weight: 800; margin-top: 4px; }
+    .bars { display: flex; flex-direction: column; gap: 10px; }
+    .bar-row { display: grid; grid-template-columns: 140px 1fr 90px; align-items: center; gap: 12px; font-size: 0.86rem; }
+    .track { height: 10px; border-radius: 999px; background: rgba(255,255,255,0.08); overflow: hidden; }
+    .fill { height: 100%; border-radius: 999px; background: linear-gradient(90deg, var(--blue), var(--green-2)); }
+
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-bottom: 44px; }
+    .feat { background: var(--surface); border: 1px solid var(--border); border-radius: 18px; padding: 20px; }
+    .feat h3 { font-size: 1.05rem; margin-bottom: 8px; color: var(--green-2); }
+    .feat p { font-size: 0.9rem; color: var(--muted); }
+
+    .cta {
+      background: linear-gradient(135deg, rgba(16,185,129,0.16), rgba(56,189,248,0.12));
+      border: 1px solid rgba(16,185,129,0.35);
+      border-radius: 22px; padding: 36px 24px; text-align: center;
+    }
+    .cta h2 { font-size: 1.6rem; margin-bottom: 10px; }
+    .cta p { color: #cbd5e1; max-width: 540px; margin: 0 auto 22px; font-size: 0.96rem; }
+
+    @media (max-width: 780px) {
+      .kpi-grid, .grid-3 { grid-template-columns: 1fr 1fr; }
+      .grid-3 { grid-template-columns: 1fr; }
+      .bar-row { grid-template-columns: 105px 1fr 74px; font-size: 0.8rem; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="topbar">
+      <div class="brand"><span class="dot"></span> TM Finance 2026</div>
+      <a href="https://m.me/100081874843503" target="_blank" rel="noopener" class="btn btn-buy" style="padding:9px 16px;font-size:0.86rem;">Mua Ngay 49K</a>
+    </div>
+
+    <section class="hero">
+      <div class="pill">✓ Mua 1 lần dùng vĩnh viễn • Dùng mượt trên cả điện thoại &amp; máy tính</div>
+      <h1>Bộ Google Sheets Tự Động<br/>Quản Lý Chi Tiêu &amp; Tiết Kiệm 2026</h1>
+      <p>Chỉ cần nhập khoản thu/chi mất 5 giây mỗi ngày — toàn bộ Dashboard tổng quan, biểu đồ so sánh ngân sách, cảnh báo vượt trần và quy tắc 50/30/20 tự động nhảy số 100%.</p>
+      <div class="price-row">
+        <span class="old-price">129.000đ</span>
+        <span class="new-price">49.000đ</span>
+      </div>
+      <div class="actions">
+        <a href="https://m.me/100081874843503" target="_blank" rel="noopener" class="btn btn-buy">Nhắn Messenger Nhận File Ngay →</a>
+        <a href="#features" class="btn btn-ghost">Xem Có Gì Bên Trong ↓</a>
+      </div>
+    </section>
+
+    <div class="preview-card">
+      <div style="font-size:0.84rem;color:var(--muted);margin-bottom:12px;font-weight:600;">XEM TRƯỚC GIAO DIỆN DASHBOARD TỰ ĐỘNG</div>
+      <div class="kpi-grid">
+        <div class="kpi"><div class="kpi-lbl">TỔNG THU NHẬP</div><div class="kpi-val" style="color:var(--blue)">12.000.000đ</div></div>
+        <div class="kpi"><div class="kpi-lbl">TỔNG CHI TIÊU</div><div class="kpi-val" style="color:#f87171">5.575.000đ</div></div>
+        <div class="kpi"><div class="kpi-lbl">TIẾT KIỆM ĐƯỢC</div><div class="kpi-val" style="color:var(--green-2)">6.425.000đ</div></div>
+        <div class="kpi"><div class="kpi-lbl">TỶ LỆ TIẾT KIỆM</div><div class="kpi-val" style="color:var(--green-2)">53.5% ★</div></div>
+      </div>
+      <div class="bars">
+        <div class="bar-row"><span>Nhà ở &amp; Điện nước</span><div class="track"><div class="fill" style="width:96%"></div></div><span style="text-align:right;color:#fbbf24">96% ⚡</span></div>
+        <div class="bar-row"><span>Mua sắm</span><div class="track"><div class="fill" style="width:62%"></div></div><span style="text-align:right;color:var(--green-2)">62% ✓</span></div>
+        <div class="bar-row"><span>Học tập &amp; Sách</span><div class="track"><div class="fill" style="width:56%"></div></div><span style="text-align:right;color:var(--green-2)">56% ✓</span></div>
+        <div class="bar-row"><span>Ăn uống</span><div class="track"><div class="fill" style="width:45%"></div></div><span style="text-align:right;color:var(--green-2)">45% ✓</span></div>
+      </div>
+    </div>
+
+    <section id="features" class="grid-3">
+      <div class="feat">
+        <h3>1. Dashboard + Biểu Đồ Tự Động</h3>
+        <p>Tự tổng hợp Thu/Chi/Số dư/Tỷ lệ tiết kiệm, vẽ biểu đồ cột so sánh Ngân sách vs Thực chi và tự bật cảnh báo khi danh mục nào vượt 80%.</p>
+      </div>
+      <div class="feat">
+        <h3>2. Sổ Thu Chi Có Dropdown Sẵn</h3>
+        <p>Chọn nhanh Loại (Thu/Chi), Danh mục và Phương thức (Chuyển khoản, MoMo, Tiền mặt, Thẻ) chỉ bằng 1 chạm — nhập cực nhanh trên điện thoại.</p>
+      </div>
+      <div class="feat">
+        <h3>3. Quy Tắc 50/30/20 &amp; Mục Tiêu</h3>
+        <p>Tự tính mức chi tiêu hợp lý theo đúng thu nhập của bạn và theo dõi % hoàn thành các quỹ mục tiêu (Quỹ khẩn cấp, Mua Laptop, Du lịch...).</p>
+      </div>
+    </section>
+
+    <div class="cta">
+      <h2>Sở Hữu Trọn Bộ Chỉ Với 1 Ly Trà Sữa (49.000đ)</h2>
+      <p>Nhắn tin Messenger ngay — nhận link tạo bản sao Google Sheets riêng trên Drive cá nhân của bạn trong vòng 1 phút (dùng vĩnh viễn, không mất phí tháng).</p>
+      <a href="https://m.me/100081874843503" target="_blank" rel="noopener" class="btn btn-buy">Nhắn Messenger Mua Ngay (49K) →</a>
+    </div>
+  </div>
+</body>
+</html>

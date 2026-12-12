@@ -3,140 +3,159 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>DataFlow — Automated CSV/JSON Cleaner &amp; Python Pipeline Generator</title>
+  <title>DataFlow — CSV/JSON Cleaner &amp; Python Pipeline Generator</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #0b0f19;
-      --surface: #121826;
-      --surface-2: #1a2234;
-      --border: rgba(255,255,255,0.09);
-      --text: #f1f5f9;
-      --muted: #94a3b8;
-      --accent: #38bdf8;
-      --accent-2: #6366f1;
-      --green: #34d399;
-      --amber: #fbbf24;
-      --red: #f87171;
+      --bg: #F8F8F6;
+      --surface: #FFFFFF;
+      --surface-2: #F1F1EE;
+      --border: #E4E4E0;
+      --text: #18181B;
+      --muted: #63635E;
+      --accent: #18181B;
+      --green: #166534;
+      --amber: #92400E;
+      --red: #991B1B;
     }
+
     * { box-sizing: border-box; margin: 0; padding: 0; }
+
     body {
       font-family: 'Inter', system-ui, sans-serif;
-      background: radial-gradient(circle at 15% 0%, rgba(56,189,248,0.12), transparent 38%),
-                  radial-gradient(circle at 85% 0%, rgba(99,102,241,0.12), transparent 38%),
-                  var(--bg);
+      background-color: var(--bg);
       color: var(--text);
       line-height: 1.5;
       min-height: 100vh;
+      -webkit-font-smoothing: antialiased;
     }
-    .container { max-width: 1180px; margin: 0 auto; padding: 20px; }
+
+    .container { max-width: 1180px; margin: 0 auto; padding: 24px 20px; }
+
     header {
       display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;
       padding-bottom: 18px; border-bottom: 1px solid var(--border); margin-bottom: 22px;
     }
+
     .brand { display: flex; align-items: center; gap: 12px; }
     .logo {
-      width: 40px; height: 40px; border-radius: 11px;
-      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      width: 38px; height: 38px; border-radius: 4px;
+      background-color: var(--text);
       display: flex; align-items: center; justify-content: center;
-      font-weight: 800; color: #07101d; font-size: 1rem;
+      font-family: 'JetBrains Mono', monospace;
+      font-weight: 500; color: #FFFFFF; font-size: 0.9rem;
     }
-    h1 { font-size: 1.25rem; font-weight: 800; letter-spacing: -0.02em; }
-    .sub { font-size: 0.84rem; color: var(--muted); }
-    .nav-right { display: flex; gap: 10px; align-items: center; }
+    h1 { font-size: 1.15rem; font-weight: 700; letter-spacing: -0.02em; }
+    .sub { font-size: 0.82rem; color: var(--muted); }
+    .nav-right { display: flex; gap: 8px; align-items: center; }
 
     .btn {
-      display: inline-flex; align-items: center; justify-content: center; gap: 7px;
-      padding: 9px 15px; border-radius: 10px; font-weight: 600; font-size: 0.86rem;
-      cursor: pointer; border: 1px solid var(--border); background: var(--surface-2);
-      color: var(--text); transition: transform 0.14s ease, background 0.14s ease;
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      padding: 8px 14px; border-radius: 4px; font-weight: 500; font-size: 0.84rem;
+      cursor: pointer; border: 1px solid var(--border); background: var(--surface);
+      color: var(--text); transition: background-color 0.14s ease, border-color 0.14s ease;
       text-decoration: none; font-family: inherit;
     }
-    .btn:hover { background: #232d45; transform: translateY(-1px); }
+    .btn:hover { background-color: var(--surface-2); border-color: #CFCFC8; }
     .btn-primary {
-      background: linear-gradient(135deg, #0ea5e9, var(--accent-2));
-      border: none; color: #fff; box-shadow: 0 6px 20px rgba(14,165,233,0.28);
+      background-color: var(--text);
+      border-color: var(--text); color: #FFFFFF;
     }
-    .btn-primary:hover { filter: brightness(1.08); }
-    .btn-green { background: rgba(52,211,153,0.16); border-color: rgba(52,211,153,0.4); color: var(--green); }
+    .btn-primary:hover { background-color: #27272A; }
+    .btn-green {
+      background-color: #F0FDF4;
+      border-color: #BBF7D0;
+      color: var(--green);
+    }
+    .btn-green:hover { background-color: #DCFCE7; border-color: #86EFAC; }
 
     .grid-main { display: grid; grid-template-columns: 1.05fr 1.35fr; gap: 18px; align-items: start; }
     .panel {
       background: var(--surface); border: 1px solid var(--border);
-      border-radius: 16px; padding: 18px;
+      border-radius: 6px; padding: 18px;
     }
     .panel-head {
       display: flex; justify-content: space-between; align-items: center; gap: 10px;
       margin-bottom: 12px;
     }
-    .panel-title { font-size: 0.96rem; font-weight: 700; }
+    .panel-title { font-size: 0.92rem; font-weight: 600; }
 
     textarea {
-      width: 100%; height: 210px; padding: 12px; border-radius: 12px;
-      background: #0a0e17; border: 1px solid var(--border); color: #e2e8f0;
+      width: 100%; height: 210px; padding: 12px; border-radius: 4px;
+      background: #18181B; border: 1px solid var(--border); color: #F4F4F5;
       font-family: 'JetBrains Mono', monospace; font-size: 0.8rem; resize: vertical;
+      line-height: 1.5;
     }
-    textarea:focus { outline: 1px solid var(--accent); }
+    textarea:focus { outline: 2px solid #71717A; outline-offset: -1px; }
 
     .toggles { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 14px 0; }
     .toggle {
-      display: flex; align-items: center; gap: 8px; padding: 9px 11px;
-      background: var(--surface-2); border: 1px solid var(--border); border-radius: 10px;
-      font-size: 0.83rem; cursor: pointer; user-select: none;
+      display: flex; align-items: center; gap: 8px; padding: 8px 10px;
+      background: var(--surface-2); border: 1px solid var(--border); border-radius: 4px;
+      font-size: 0.82rem; cursor: pointer; user-select: none; color: var(--text);
     }
-    .toggle input { accent-color: var(--accent); width: 15px; height: 15px; }
+    .toggle input { accent-color: var(--text); width: 14px; height: 14px; }
 
     .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-bottom: 16px; }
     .stat {
       background: var(--surface-2); border: 1px solid var(--border);
-      border-radius: 12px; padding: 11px 12px;
+      border-radius: 4px; padding: 10px 12px;
     }
-    .stat-label { font-size: 0.74rem; color: var(--muted); }
-    .stat-val { font-size: 1.25rem; font-weight: 800; margin-top: 2px; }
+    .stat-label { font-size: 0.72rem; color: var(--muted); }
+    .stat-val {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 1.2rem; font-weight: 600; margin-top: 2px;
+    }
     .c-green { color: var(--green); }
     .c-amber { color: var(--amber); }
-    .c-blue { color: var(--accent); }
+    .c-blue { color: var(--text); }
     .c-red { color: var(--red); }
 
-    .tabs { display: flex; gap: 8px; margin-bottom: 12px; }
+    .tabs { display: flex; gap: 6px; margin-bottom: 12px; }
     .tab {
-      padding: 7px 13px; border-radius: 9px; font-size: 0.82rem; font-weight: 600;
+      padding: 7px 12px; border-radius: 4px; font-size: 0.8rem; font-weight: 500;
       background: transparent; border: 1px solid var(--border); color: var(--muted); cursor: pointer;
+      font-family: inherit;
     }
-    .tab.active { background: rgba(56,189,248,0.16); color: var(--accent); border-color: rgba(56,189,248,0.45); }
+    .tab.active {
+      background: var(--text); color: #FFFFFF; border-color: var(--text);
+    }
 
     .table-wrap {
-      overflow: auto; max-height: 310px; border: 1px solid var(--border); border-radius: 12px;
-      background: #0a0e17;
+      overflow: auto; max-height: 310px; border: 1px solid var(--border); border-radius: 4px;
+      background: var(--surface);
     }
     table { width: 100%; border-collapse: collapse; font-size: 0.8rem; }
     th, td {
-      padding: 8px 10px; text-align: left; border-bottom: 1px solid rgba(255,255,255,0.06);
+      padding: 8px 10px; text-align: left; border-bottom: 1px solid var(--border);
       white-space: nowrap;
     }
-    th { background: #141c2d; color: var(--accent); position: sticky; top: 0; font-weight: 700; }
-    td.bad { color: var(--red); background: rgba(248,113,113,0.08); }
+    th {
+      background: var(--surface-2); color: var(--text); position: sticky; top: 0; font-weight: 600;
+      font-family: 'JetBrains Mono', monospace; font-size: 0.75rem;
+    }
+    td.bad { color: var(--red); background: #FEF2F2; font-weight: 500; }
     td.fixed { color: var(--green); }
 
     pre {
-      background: #0a0e17; border: 1px solid var(--border); border-radius: 12px;
+      background: #18181B; border: 1px solid var(--border); border-radius: 4px;
       padding: 14px; overflow: auto; max-height: 310px;
-      font-family: 'JetBrains Mono', monospace; font-size: 0.78rem; color: #cbd5e1;
+      font-family: 'JetBrains Mono', monospace; font-size: 0.78rem; color: #E4E4E7;
       line-height: 1.55;
     }
 
     .actions-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
     .issues-box {
-      margin-top: 12px; padding: 10px 12px; border-radius: 10px;
-      background: rgba(251,191,36,0.08); border: 1px solid rgba(251,191,36,0.28);
-      font-size: 0.82rem; color: #fde68a;
+      margin-top: 12px; padding: 10px 12px; border-radius: 4px;
+      background: #FFFBEB; border: 1px solid #FDE68A;
+      font-size: 0.82rem; color: var(--amber);
     }
     .toast {
-      position: fixed; bottom: 20px; right: 20px; background: #065f46; color: #fff;
-      padding: 10px 16px; border-radius: 10px; font-size: 0.85rem; font-weight: 600;
-      display: none; box-shadow: 0 10px 24px rgba(0,0,0,0.35);
+      position: fixed; bottom: 20px; right: 20px; background: var(--text); color: #FFFFFF;
+      padding: 10px 16px; border-radius: 4px; font-size: 0.84rem; font-weight: 500;
+      display: none;
     }
     .toast.show { display: block; }
 
@@ -154,11 +173,11 @@
         <div class="logo">DF</div>
         <div>
           <h1>DataFlow — CSV/JSON Cleaner &amp; Python Generator</h1>
-          <div class="sub">Built by Tam Nguyen Minh (HCMUS — IT) • Client-side Data Automation &amp; Validation Tool</div>
+          <div class="sub">Built by Tam Nguyen Minh (HCMUS — IT) &middot; Client-side Data Automation &amp; Validation Tool</div>
         </div>
       </div>
       <div class="nav-right">
-        <a href="index.html" class="btn">← Portfolio</a>
+        <a href="index.html" class="btn">&larr; Portfolio</a>
         <button class="btn btn-primary" onclick="loadSample()">Load Messy Sample</button>
       </div>
     </header>
@@ -185,8 +204,8 @@
           <label class="toggle"><input type="checkbox" id="optTitleName" checked /> Title-case names</label>
         </div>
 
-        <button class="btn btn-primary" style="width:100%;padding:12px;" onclick="runPipeline()">
-          ▶ Run Cleaning Pipeline
+        <button class="btn btn-primary" style="width:100%;padding:11px;" onclick="runPipeline()">
+          Run Cleaning Pipeline
         </button>
 
         <div class="issues-box" id="issuesBox" style="display:none;"></div>
@@ -214,9 +233,9 @@
         <pre id="viewPy" style="display:none;"></pre>
 
         <div class="actions-row">
-          <button class="btn btn-green" onclick="downloadCSV()">⬇ Export Clean CSV</button>
-          <button class="btn" onclick="downloadJSON()">⬇ Export Clean JSON</button>
-          <button class="btn" onclick="copyPython()">📋 Copy Python Script</button>
+          <button class="btn btn-green" onclick="downloadCSV()">Export Clean CSV</button>
+          <button class="btn" onclick="downloadJSON()">Export Clean JSON</button>
+          <button class="btn" onclick="copyPython()">Copy Python Script</button>
         </div>
       </div>
     </div>

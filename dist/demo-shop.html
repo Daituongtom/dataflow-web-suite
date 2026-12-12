@@ -3,162 +3,342 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Luna Beauty &amp; Nail — Bảng Giá &amp; Đặt Lịch</title>
-  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <title>Lụa Beauty Studio — Dịch vụ &amp; Đặt lịch</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Lora:wght@500;600&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #fff8fa;
-      --card: #ffffff;
-      --rose: #b8336a;
-      --rose-dark: #7a1c44;
-      --soft: #fde8f0;
-      --text: #2a1820;
-      --muted: #7a5c68;
-      --border: #f4dce6;
+      --bg: #FAF8F5;
+      --surface: #FFFFFF;
+      --ink: #1C1B19;
+      --muted: #686259;
+      --accent: #5C4F42;
+      --border: #E5E0D8;
     }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
     body {
       font-family: 'Be Vietnam Pro', system-ui, sans-serif;
-      background: var(--bg); color: var(--text);
-      line-height: 1.55;
+      background-color: var(--bg);
+      color: var(--ink);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
     }
-    .wrap { max-width: 560px; margin: 0 auto; padding: 16px 16px 48px; }
-    .back-link {
-      display: inline-block; font-size: 0.8rem; color: var(--rose-dark);
-      text-decoration: none; margin-bottom: 14px;
-      background: var(--soft); padding: 5px 12px; border-radius: 999px; font-weight: 600;
-    }
-    .hero {
-      background: linear-gradient(135deg, #6d1b42, #c9477d);
-      color: #fff; border-radius: 24px; padding: 28px 22px; text-align: center;
-      margin-bottom: 20px;
-    }
-    .hero .tag {
-      display: inline-block; background: rgba(255,255,255,0.18);
-      padding: 4px 12px; border-radius: 999px; font-size: 0.78rem; font-weight: 600; margin-bottom: 10px;
-    }
-    .hero h1 { font-size: 1.65rem; font-weight: 800; margin-bottom: 6px; }
-    .hero p { font-size: 0.9rem; opacity: 0.92; }
 
-    .section-title { font-size: 1.1rem; font-weight: 800; margin: 22px 0 12px; color: var(--rose-dark); }
+    .wrap {
+      max-width: 580px;
+      margin: 0 auto;
+      padding-bottom: 56px;
+    }
+
+    .topbar {
+      padding: 16px 20px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .back-link {
+      font-size: 0.85rem;
+      font-weight: 500;
+      color: var(--muted);
+      text-decoration: none;
+    }
+
+    .back-link:hover {
+      color: var(--ink);
+    }
+
+    .topbar-meta {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.72rem;
+      color: var(--muted);
+      text-transform: uppercase;
+    }
+
+    .hero {
+      padding: 20px 20px 28px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .hero-img {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      object-fit: cover;
+      border-radius: 4px;
+      border: 1px solid var(--border);
+      display: block;
+      margin-bottom: 18px;
+    }
+
+    .hero h1 {
+      font-family: 'Lora', Georgia, serif;
+      font-size: 1.8rem;
+      font-weight: 600;
+      letter-spacing: -0.015em;
+      margin-bottom: 6px;
+    }
+
+    .hero p {
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    .section {
+      padding: 28px 20px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .section:last-child {
+      border-bottom: none;
+    }
+
+    .section-title {
+      font-family: 'Lora', Georgia, serif;
+      font-size: 1.2rem;
+      font-weight: 600;
+      margin-bottom: 16px;
+      color: var(--ink);
+    }
+
     .card {
-      background: var(--card); border: 1px solid var(--border);
-      border-radius: 18px; padding: 16px; margin-bottom: 12px;
-      box-shadow: 0 4px 14px rgba(184,51,106,0.05);
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: 8px 18px;
     }
+
     .svc-row {
-      display: flex; justify-content: space-between; align-items: center;
-      padding: 10px 0; border-bottom: 1px dashed var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 16px;
+      padding: 14px 0;
+      border-bottom: 1px solid var(--border);
     }
-    .svc-row:last-child { border-bottom: none; }
-    .svc-name { font-weight: 700; font-size: 0.94rem; }
-    .svc-sub { font-size: 0.78rem; color: var(--muted); }
-    .svc-price { font-weight: 800; color: var(--rose); font-size: 0.96rem; white-space: nowrap; }
+
+    .svc-row:last-child {
+      border-bottom: none;
+    }
+
+    .svc-name {
+      font-weight: 600;
+      font-size: 0.94rem;
+      margin-bottom: 2px;
+    }
+
+    .svc-sub {
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    .svc-price {
+      font-family: 'JetBrains Mono', monospace;
+      font-weight: 500;
+      color: var(--accent);
+      font-size: 0.9rem;
+      white-space: nowrap;
+    }
+
+    .booking-card {
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: 20px;
+    }
 
     .booking-form label {
-      display: block; font-size: 0.82rem; font-weight: 700; color: var(--rose-dark);
-      margin: 12px 0 6px;
+      display: block;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--ink);
+      margin: 14px 0 6px;
     }
-    .booking-form input, .booking-form select {
-      width: 100%; padding: 12px; border-radius: 12px;
-      border: 1px solid var(--border); font-family: inherit; font-size: 0.92rem;
-      background: #fff;
+
+    .booking-form label:first-child {
+      margin-top: 0;
     }
-    .slots { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 6px; }
+
+    .booking-form input,
+    .booking-form select {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 4px;
+      border: 1px solid var(--border);
+      font-family: inherit;
+      font-size: 0.92rem;
+      background-color: var(--bg);
+      color: var(--ink);
+    }
+
+    .slots {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-top: 6px;
+    }
+
     .slot {
-      padding: 9px; border-radius: 10px; border: 1px solid var(--border);
-      background: #fff; font-weight: 600; font-size: 0.85rem; cursor: pointer;
+      padding: 9px;
+      border-radius: 4px;
+      border: 1px solid var(--border);
+      background-color: var(--bg);
+      color: var(--ink);
+      font-family: 'JetBrains Mono', monospace;
+      font-weight: 500;
+      font-size: 0.84rem;
+      cursor: pointer;
     }
-    .slot.active { background: var(--rose); color: #fff; border-color: var(--rose); }
+
+    .slot.active {
+      background-color: var(--ink);
+      color: #FFFFFF;
+      border-color: var(--ink);
+    }
+
     .btn-submit {
-      width: 100%; margin-top: 18px; padding: 14px; border: none; border-radius: 14px;
-      background: linear-gradient(135deg, var(--rose), #e05288);
-      color: #fff; font-weight: 800; font-size: 0.96rem; cursor: pointer;
-      box-shadow: 0 8px 20px rgba(184,51,106,0.28);
+      width: 100%;
+      margin-top: 20px;
+      padding: 13px;
+      border: none;
+      border-radius: 4px;
+      background-color: var(--ink);
+      color: #FFFFFF;
+      font-family: inherit;
+      font-weight: 500;
+      font-size: 0.94rem;
+      cursor: pointer;
     }
+
+    .btn-submit:hover {
+      background-color: var(--accent);
+    }
+
     .confirm-box {
-      display: none; margin-top: 14px; padding: 14px; border-radius: 14px;
-      background: #ecfdf5; border: 1px solid #a7f3d0; color: #065f46; font-size: 0.88rem;
+      display: none;
+      margin-top: 16px;
+      padding: 14px;
+      border-radius: 4px;
+      background-color: #F4F7F4;
+      border-left: 3px solid #2D5A3D;
+      color: #1C3826;
+      font-size: 0.88rem;
     }
-    .confirm-box.show { display: block; }
-    .reviews { display: grid; gap: 10px; }
-    .rev { font-size: 0.86rem; color: var(--muted); }
-    .rev strong { color: var(--text); }
+
+    .confirm-box.show {
+      display: block;
+    }
+
+    .reviews {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .rev {
+      padding: 14px 0;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+
+    .rev:last-child {
+      border-bottom: none;
+    }
+
+    .rev strong {
+      color: var(--ink);
+    }
   </style>
 </head>
 <body>
   <div class="wrap">
-    <a href="index.html" class="back-link">← Quay lại WebMini 24H</a>
+    <div class="topbar">
+      <a href="index.html" class="back-link">&larr; Quay lại Portfolio</a>
+      <span class="topbar-meta">Dịch vụ &amp; Đặt lịch</span>
+    </div>
 
     <div class="hero">
-      <div class="tag">★ 4.9/5 từ 320+ khách hàng</div>
-      <h1>Luna Beauty &amp; Nail</h1>
-      <p>Làm đẹp chuẩn Hàn • Dụng cụ tiệt trùng 100% • Giảm 15% cho khách đặt lịch online</p>
+      <img src="images/spa-hero.jpg" alt="Không gian tối giản tại Lụa Beauty Studio" class="hero-img" />
+      <h1>Lụa Beauty Studio</h1>
+      <p>Chăm sóc móng &amp; gội đầu thảo dược &middot; Dụng cụ tiệt trùng riêng &middot; Đặt lịch giữ chỗ trực tuyến</p>
     </div>
 
-    <div class="section-title">Bảng Giá Dịch Vụ Nổi Bật</div>
-    <div class="card">
-      <div class="svc-row">
-        <div>
-          <div class="svc-name">Sơn Gel Hàn Quốc + Cắt Da</div>
-          <div class="svc-sub">Bảo hành bong tróc 7 ngày • 200+ màu trendy</div>
+    <section class="section">
+      <h2 class="section-title">Bảng giá dịch vụ</h2>
+      <div class="card">
+        <div class="svc-row">
+          <div>
+            <div class="svc-name">Sơn Gel Hàn Quốc + Cắt Da</div>
+            <div class="svc-sub">Bảo hành bong tróc 7 ngày, bảng màu trung tính &amp; pastel</div>
+          </div>
+          <div class="svc-price">149.000đ</div>
         </div>
-        <div class="svc-price">149.000đ</div>
-      </div>
-      <div class="svc-row">
-        <div>
-          <div class="svc-name">Combo Úp Móng + Thiết Kế Đính Đá</div>
-          <div class="svc-sub">Tặng dưỡng móng + phá gel cũ miễn phí</div>
+        <div class="svc-row">
+          <div>
+            <div class="svc-name">Combo Úp Móng + Thiết Kế</div>
+            <div class="svc-sub">Bao gồm dưỡng móng và phá lớp gel cũ miễn phí</div>
+          </div>
+          <div class="svc-price">269.000đ</div>
         </div>
-        <div class="svc-price">269.000đ</div>
-      </div>
-      <div class="svc-row">
-        <div>
-          <div class="svc-name">Gội Đầu Dưỡng Sinh 60 Phút</div>
-          <div class="svc-sub">Thảo dược thiên nhiên + massage cổ vai gáy</div>
+        <div class="svc-row">
+          <div>
+            <div class="svc-name">Gội Đầu Dưỡng Sinh 60 Phút</div>
+            <div class="svc-sub">Nước thảo dược nấu mới mỗi ngày kết hợp massage cổ vai gáy</div>
+          </div>
+          <div class="svc-price">179.000đ</div>
         </div>
-        <div class="svc-price">179.000đ</div>
-      </div>
-      <div class="svc-row">
-        <div>
-          <div class="svc-name">Uốn Mi Collagen + Phủ Đen</div>
-          <div class="svc-sub">Cong tự nhiên giữ nếp 6–8 tuần</div>
+        <div class="svc-row">
+          <div>
+            <div class="svc-name">Uốn Mi Collagen + Phủ Đen</div>
+            <div class="svc-sub">Độ cong tự nhiên, giữ nếp 6–8 tuần</div>
+          </div>
+          <div class="svc-price">199.000đ</div>
         </div>
-        <div class="svc-price">199.000đ</div>
       </div>
-    </div>
+    </section>
 
-    <div class="section-title">Đặt Lịch Giữ Chỗ (Giảm Ngay 15%)</div>
-    <div class="card booking-form">
-      <label>Tên của bạn</label>
-      <input id="cusName" placeholder="VD: Ngọc Anh" />
-      <label>Số điện thoại / Zalo</label>
-      <input id="cusPhone" placeholder="VD: 0912 345 678" />
-      <label>Chọn dịch vụ</label>
-      <select id="cusService">
-        <option>Sơn Gel Hàn Quốc + Cắt Da (149k)</option>
-        <option>Combo Úp Móng + Thiết Kế (269k)</option>
-        <option>Gội Đầu Dưỡng Sinh 60p (179k)</option>
-        <option>Uốn Mi Collagen + Phủ Đen (199k)</option>
-      </select>
-      <label>Chọn khung giờ hôm nay / ngày mai</label>
-      <div class="slots" id="slots">
-        <button type="button" class="slot active" onclick="pickSlot(this)">09:30</button>
-        <button type="button" class="slot" onclick="pickSlot(this)">11:00</button>
-        <button type="button" class="slot" onclick="pickSlot(this)">14:00</button>
-        <button type="button" class="slot" onclick="pickSlot(this)">16:00</button>
-        <button type="button" class="slot" onclick="pickSlot(this)">18:30</button>
-        <button type="button" class="slot" onclick="pickSlot(this)">20:00</button>
+    <section class="section">
+      <h2 class="section-title">Đặt lịch giữ chỗ</h2>
+      <div class="booking-card booking-form">
+        <label for="cusName">Tên của bạn</label>
+        <input id="cusName" placeholder="VD: Ngọc Anh" />
+        <label for="cusPhone">Số điện thoại / Zalo</label>
+        <input id="cusPhone" placeholder="VD: 0912 345 678" />
+        <label for="cusService">Chọn dịch vụ</label>
+        <select id="cusService">
+          <option>Sơn Gel Hàn Quốc + Cắt Da (149k)</option>
+          <option>Combo Úp Móng + Thiết Kế (269k)</option>
+          <option>Gội Đầu Dưỡng Sinh 60p (179k)</option>
+          <option>Uốn Mi Collagen + Phủ Đen (199k)</option>
+        </select>
+        <label>Chọn khung giờ hôm nay hoặc ngày mai</label>
+        <div class="slots" id="slots">
+          <button type="button" class="slot active" onclick="pickSlot(this)">09:30</button>
+          <button type="button" class="slot" onclick="pickSlot(this)">11:00</button>
+          <button type="button" class="slot" onclick="pickSlot(this)">14:00</button>
+          <button type="button" class="slot" onclick="pickSlot(this)">16:00</button>
+          <button type="button" class="slot" onclick="pickSlot(this)">18:30</button>
+          <button type="button" class="slot" onclick="pickSlot(this)">20:00</button>
+        </div>
+        <button type="button" class="btn-submit" onclick="bookNow()">Xác nhận đặt lịch &rarr;</button>
+        <div class="confirm-box" id="confirmBox"></div>
       </div>
-      <button type="button" class="btn-submit" onclick="bookNow()">Xác Nhận Đặt Lịch →</button>
-      <div class="confirm-box" id="confirmBox"></div>
-    </div>
+    </section>
 
-    <div class="section-title">Khách Hàng Nói Gì?</div>
-    <div class="card reviews">
-      <div class="rev"><strong>Thu Hà:</strong> "Thợ làm siêu tỉ mỉ, màu gel bóng đẹp hơn cả ảnh mẫu. Đặt trước qua web đỡ phải chờ luôn!"</div>
-      <div class="rev"><strong>Khánh Linh:</strong> "Gội đầu dưỡng sinh xong nhẹ cả đầu, giá rõ ràng không chèo kéo thêm dịch vụ."</div>
-    </div>
+    <section class="section">
+      <h2 class="section-title">Phản hồi từ khách hàng</h2>
+      <div class="card reviews">
+        <div class="rev"><strong>Thu Hà:</strong> "Thợ làm kỹ và sạch sẽ, màu gel đúng mẫu. Đặt trước trên web nên tới nơi làm luôn không phải đợi."</div>
+        <div class="rev"><strong>Khánh Linh:</strong> "Gội đầu dưỡng sinh nhẹ người, bảng giá niêm yết rõ ràng nên rất yên tâm."</div>
+      </div>
+    </section>
   </div>
 
   <script>
@@ -169,13 +349,13 @@
       chosenSlot = btn.textContent;
     }
     function bookNow() {
-      const name = document.getElementById('cusName').value.trim() || 'Khách yêu';
+      const name = document.getElementById('cusName').value.trim() || 'Khách hàng';
       const phone = document.getElementById('cusPhone').value.trim() || '(chưa nhập SĐT)';
       const svc = document.getElementById('cusService').value;
-      const msg = `Đặt lịch Luna Beauty:\n- Khách: ${name} (${phone})\n- Dịch vụ: ${svc}\n- Giờ hẹn: ${chosenSlot}`;
+      const msg = `Đặt lịch Lụa Beauty Studio:\n- Khách: ${name} (${phone})\n- Dịch vụ: ${svc}\n- Giờ hẹn: ${chosenSlot}`;
       navigator.clipboard?.writeText(msg);
       const box = document.getElementById('confirmBox');
-      box.innerHTML = `✓ <strong>Đã tạo lịch hẹn cho ${name} lúc ${chosenSlot}!</strong><br/>Dịch vụ: ${svc}. Nội dung đặt lịch đã được copy sẵn để gửi qua Zalo xác nhận.`;
+      box.innerHTML = `<strong>Đã tạo lịch hẹn cho ${name} lúc ${chosenSlot}.</strong><br/>Dịch vụ: ${svc}. Nội dung đặt lịch đã được sao chép sẵn để bạn gửi qua Zalo xác nhận.`;
       box.classList.add('show');
     }
   </script>

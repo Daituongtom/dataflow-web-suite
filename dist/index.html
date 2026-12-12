@@ -3,377 +3,737 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>WebMini 24H — Làm Menu QR, Bio Link & Landing Page Siêu Tốc</title>
+  <title>Nguyễn Minh Tâm — Thiết kế Giao diện Web &amp; Frontend</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Lora:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #0b0d12;
-      --surface: #141824;
-      --surface-2: #1b2131;
-      --border: rgba(255,255,255,0.08);
-      --text: #f3f5f9;
-      --muted: #9aa3b8;
-      --accent: #4f8cff;
-      --accent-2: #22d3ee;
-      --green: #34d399;
-      --radius: 18px;
+      --bg: #F7F6F2;
+      --surface: #FFFFFF;
+      --ink: #161614;
+      --muted: #5E5D58;
+      --border: #E4E2DA;
+      --accent: #1F4E3D;
+      --radius: 4px;
     }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
     body {
-      font-family: 'Be Vietnam Pro', system-ui, -apple-system, sans-serif;
-      background: radial-gradient(circle at 20% 0%, rgba(79,140,255,0.16), transparent 40%),
-                  radial-gradient(circle at 80% 10%, rgba(34,211,238,0.12), transparent 38%),
-                  var(--bg);
-      color: var(--text);
-      line-height: 1.6;
+      font-family: 'Be Vietnam Pro', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg);
+      color: var(--ink);
+      line-height: 1.65;
+      font-size: 16px;
       -webkit-font-smoothing: antialiased;
     }
-    a { color: inherit; text-decoration: none; }
-    .container { max-width: 1080px; margin: 0 auto; padding: 0 20px; }
 
-    /* Nav */
-    nav {
-      position: sticky; top: 0; z-index: 20;
-      backdrop-filter: blur(14px);
-      background: rgba(11,13,18,0.78);
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 28px;
+    }
+
+    /* Header */
+    .site-header {
       border-bottom: 1px solid var(--border);
+      background-color: var(--bg);
     }
-    .nav-inner {
-      display: flex; align-items: center; justify-content: space-between;
-      height: 68px;
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 72px;
     }
+
     .brand {
-      font-weight: 800; font-size: 1.15rem; letter-spacing: -0.02em;
-      display: flex; align-items: center; gap: 10px;
+      font-family: 'Lora', Georgia, serif;
+      font-size: 1.125rem;
+      font-weight: 600;
+      letter-spacing: -0.01em;
     }
-    .brand-dot {
-      width: 10px; height: 10px; border-radius: 999px;
-      background: linear-gradient(135deg, var(--accent), var(--accent-2));
-      box-shadow: 0 0 14px var(--accent-2);
+
+    .nav-links {
+      display: flex;
+      gap: 32px;
+      font-size: 0.92rem;
+      font-weight: 500;
+      color: var(--muted);
     }
-    .nav-links { display: flex; gap: 24px; align-items: center; font-size: 0.92rem; color: var(--muted); }
-    .nav-links a:hover { color: var(--text); }
-    .btn {
-      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
-      padding: 12px 22px; border-radius: 12px; font-weight: 600; font-size: 0.95rem;
-      transition: transform 0.16s ease, box-shadow 0.16s ease, background 0.16s ease;
-      cursor: pointer; border: none;
+
+    .nav-links a {
+      transition: color 0.15s ease;
     }
-    .btn-primary {
-      background: linear-gradient(135deg, var(--accent), #3b6ff5);
-      color: #fff;
-      box-shadow: 0 8px 24px rgba(79,140,255,0.28);
+
+    .nav-links a:hover {
+      color: var(--ink);
     }
-    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 12px 30px rgba(79,140,255,0.4); }
-    .btn-ghost {
-      background: var(--surface); border: 1px solid var(--border); color: var(--text);
-    }
-    .btn-ghost:hover { background: var(--surface-2); transform: translateY(-2px); }
 
     /* Hero */
-    .hero { padding: 84px 0 64px; text-align: center; }
-    .badge {
-      display: inline-flex; align-items: center; gap: 8px;
-      padding: 6px 14px; border-radius: 999px;
-      background: rgba(52,211,153,0.12); border: 1px solid rgba(52,211,153,0.28);
-      color: var(--green); font-size: 0.84rem; font-weight: 600; margin-bottom: 22px;
+    .hero {
+      padding: 76px 0 68px;
+      border-bottom: 1px solid var(--border);
     }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 7fr 5fr;
+      gap: 56px;
+      align-items: start;
+    }
+
+    .mono-caption {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.78rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--accent);
+      font-weight: 500;
+      margin-bottom: 18px;
+    }
+
     .hero h1 {
-      font-size: clamp(2rem, 5vw, 3.4rem);
-      font-weight: 800; line-height: 1.15; letter-spacing: -0.03em;
-      max-width: 820px; margin: 0 auto 20px;
+      font-family: 'Lora', Georgia, serif;
+      font-size: clamp(2rem, 3.8vw, 2.9rem);
+      font-weight: 500;
+      line-height: 1.18;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+      margin-bottom: 22px;
     }
-    .gradient-text {
-      background: linear-gradient(135deg, #fff 20%, var(--accent-2) 100%);
-      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+
+    .hero-bio {
+      color: var(--muted);
+      font-size: 1rem;
+      max-width: 56ch;
+      margin-bottom: 30px;
     }
-    .hero p {
-      color: var(--muted); font-size: 1.08rem; max-width: 620px; margin: 0 auto 32px;
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 24px;
     }
-    .hero-actions { display: flex; flex-wrap: wrap; gap: 14px; justify-content: center; }
-    .trust-row {
-      margin-top: 44px; display: flex; flex-wrap: wrap; gap: 24px; justify-content: center;
-      color: var(--muted); font-size: 0.88rem;
+
+    .btn-dark {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 12px 22px;
+      background-color: var(--ink);
+      color: #FFFFFF;
+      font-size: 0.9rem;
+      font-weight: 500;
+      border-radius: var(--radius);
+      transition: background-color 0.15s ease;
     }
-    .trust-item { display: flex; align-items: center; gap: 8px; }
-    .check { color: var(--green); font-weight: 700; }
+
+    .btn-dark:hover {
+      background-color: var(--accent);
+    }
+
+    .link-underlined {
+      font-size: 0.92rem;
+      font-weight: 500;
+      color: var(--ink);
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 2px;
+      transition: border-color 0.15s ease, color 0.15s ease;
+    }
+
+    .link-underlined:hover {
+      border-color: var(--ink);
+      color: var(--accent);
+    }
+
+    /* Profile Spec Table */
+    .spec-card {
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 8px 24px;
+    }
+
+    .spec-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 16px;
+      padding: 15px 0;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.9rem;
+    }
+
+    .spec-row:last-child {
+      border-bottom: none;
+    }
+
+    .spec-label {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.78rem;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      flex-shrink: 0;
+    }
+
+    .spec-value {
+      text-align: right;
+      font-weight: 500;
+      color: var(--ink);
+    }
 
     /* Sections */
-    section { padding: 64px 0; }
-    .section-head { text-align: center; margin-bottom: 42px; }
-    .section-head h2 { font-size: clamp(1.6rem, 3vw, 2.2rem); font-weight: 800; margin-bottom: 10px; }
-    .section-head p { color: var(--muted); max-width: 560px; margin: 0 auto; }
+    .section {
+      padding: 72px 0;
+      border-bottom: 1px solid var(--border);
+    }
 
-    /* Demos grid */
-    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
-    .card {
-      background: var(--surface); border: 1px solid var(--border);
-      border-radius: var(--radius); overflow: hidden;
-      display: flex; flex-direction: column;
-      transition: transform 0.2s ease, border-color 0.2s ease;
+    .section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 44px;
     }
-    .card:hover { transform: translateY(-4px); border-color: rgba(79,140,255,0.4); }
-    .demo-preview {
-      height: 185px; padding: 20px;
-      display: flex; flex-direction: column; justify-content: space-between;
-      position: relative; overflow: hidden;
-    }
-    .preview-cafe { background: linear-gradient(135deg, #3b2314, #7c4a26); }
-    .preview-spa { background: linear-gradient(135deg, #4c1d3d, #9d3b72); }
-    .preview-bio { background: linear-gradient(135deg, #102a43, #1e6091); }
-    .demo-tag {
-      align-self: flex-start; font-size: 0.75rem; font-weight: 700;
-      padding: 4px 10px; border-radius: 999px;
-      background: rgba(0,0,0,0.35); backdrop-filter: blur(6px);
-    }
-    .demo-mock-title { font-size: 1.35rem; font-weight: 800; line-height: 1.2; }
-    .demo-mock-sub { font-size: 0.85rem; opacity: 0.85; }
-    .card-body { padding: 22px; flex: 1; display: flex; flex-direction: column; gap: 12px; }
-    .card-body h3 { font-size: 1.15rem; font-weight: 700; }
-    .card-body p { color: var(--muted); font-size: 0.92rem; flex: 1; }
-    .feature-list { list-style: none; font-size: 0.86rem; color: #c7d0e2; display: flex; flex-direction: column; gap: 6px; margin-bottom: 8px; }
 
-    /* Pricing */
-    .pricing-card {
-      background: var(--surface); border: 1px solid var(--border);
-      border-radius: var(--radius); padding: 28px; display: flex; flex-direction: column; gap: 16px;
+    .section-title {
+      font-family: 'Lora', Georgia, serif;
+      font-size: clamp(1.55rem, 2.5vw, 2rem);
+      font-weight: 500;
+      letter-spacing: -0.015em;
     }
-    .pricing-card.featured {
-      background: linear-gradient(180deg, rgba(79,140,255,0.12), var(--surface));
-      border-color: rgba(79,140,255,0.5);
-      position: relative;
-    }
-    .pill-hot {
-      position: absolute; top: -12px; right: 20px;
-      background: linear-gradient(135deg, var(--accent), var(--accent-2));
-      color: #07101d; font-size: 0.74rem; font-weight: 800;
-      padding: 4px 12px; border-radius: 999px;
-    }
-    .price { font-size: 2rem; font-weight: 800; letter-spacing: -0.02em; }
-    .price span { font-size: 0.9rem; font-weight: 500; color: var(--muted); }
 
-    /* Process */
-    .steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
-    .step {
-      background: var(--surface); border: 1px solid var(--border);
-      border-radius: 16px; padding: 22px;
+    .section-note {
+      font-size: 0.92rem;
+      color: var(--muted);
     }
-    .step-num {
-      width: 34px; height: 34px; border-radius: 10px;
-      background: rgba(79,140,255,0.16); color: var(--accent-2);
-      display: flex; align-items: center; justify-content: center;
-      font-weight: 800; margin-bottom: 12px;
-    }
-    .step h4 { margin-bottom: 6px; font-size: 1rem; }
-    .step p { color: var(--muted); font-size: 0.88rem; }
 
-    /* Contact Box */
-    .cta-box {
-      background: linear-gradient(135deg, rgba(79,140,255,0.18), rgba(34,211,238,0.1));
-      border: 1px solid rgba(79,140,255,0.35);
-      border-radius: 24px; padding: 44px 28px; text-align: center;
+    /* Project Rows */
+    .project-list {
+      display: flex;
+      flex-direction: column;
     }
-    .cta-box h2 { font-size: clamp(1.5rem, 3vw, 2.1rem); margin-bottom: 12px; }
-    .cta-box p { color: #cbd5e1; max-width: 540px; margin: 0 auto 24px; }
 
+    .project-row {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 44px;
+      align-items: center;
+      padding: 40px 0;
+      border-top: 1px solid var(--border);
+    }
+
+    .project-row:last-child {
+      border-bottom: 1px solid var(--border);
+    }
+
+    .project-media {
+      display: block;
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+    }
+
+    .project-media img {
+      display: block;
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      object-fit: cover;
+      transition: transform 0.3s ease;
+    }
+
+    .project-media:hover img {
+      transform: scale(1.015);
+    }
+
+    /* Structured Code/Table Mockup for DataFlow */
+    .df-preview {
+      aspect-ratio: 16 / 10;
+      background-color: #FFFFFF;
+      padding: 20px 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.72rem;
+      color: var(--ink);
+    }
+
+    .df-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+      color: var(--muted);
+    }
+
+    .df-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.71rem;
+    }
+
+    .df-table th,
+    .df-table td {
+      text-align: left;
+      padding: 6px 8px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .df-table th {
+      color: var(--muted);
+      font-weight: 500;
+      background-color: #FAFAF7;
+    }
+
+    .df-code {
+      background-color: #18181B;
+      color: #E4E4E7;
+      padding: 10px 12px;
+      border-radius: 3px;
+      line-height: 1.5;
+      font-size: 0.69rem;
+      overflow: hidden;
+    }
+
+    .df-code .kw {
+      color: #93C5FD;
+    }
+
+    .project-meta {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.76rem;
+      letter-spacing: 0.05em;
+      color: var(--accent);
+      margin-bottom: 10px;
+    }
+
+    .project-title {
+      font-family: 'Lora', Georgia, serif;
+      font-size: 1.55rem;
+      font-weight: 500;
+      margin-bottom: 12px;
+      letter-spacing: -0.01em;
+    }
+
+    .project-desc {
+      color: var(--muted);
+      font-size: 0.96rem;
+      margin-bottom: 20px;
+      max-width: 48ch;
+    }
+
+    .project-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 22px;
+    }
+
+    .tag-item {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.74rem;
+      color: var(--muted);
+      border: 1px solid var(--border);
+      background-color: var(--surface);
+      padding: 4px 10px;
+      border-radius: 3px;
+    }
+
+    .project-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--ink);
+      border-bottom: 1px solid var(--ink);
+      padding-bottom: 3px;
+      transition: color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .project-cta:hover {
+      color: var(--accent);
+      border-color: var(--accent);
+    }
+
+    /* Approach Section */
+    .approach-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 32px;
+    }
+
+    .approach-col {
+      border-top: 2px solid var(--ink);
+      padding-top: 20px;
+    }
+
+    .approach-num {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.78rem;
+      color: var(--accent);
+      margin-bottom: 12px;
+    }
+
+    .approach-col h3 {
+      font-family: 'Lora', Georgia, serif;
+      font-size: 1.18rem;
+      font-weight: 500;
+      margin-bottom: 10px;
+    }
+
+    .approach-col p {
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    /* Contact Section */
+    .contact-section {
+      padding: 72px 0;
+    }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 5fr 7fr;
+      gap: 48px;
+      align-items: start;
+    }
+
+    .contact-lead {
+      color: var(--muted);
+      font-size: 0.96rem;
+      margin-top: 12px;
+      max-width: 38ch;
+    }
+
+    .contact-list {
+      border-top: 1px solid var(--border);
+    }
+
+    .contact-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      padding: 16px 0;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.94rem;
+    }
+
+    .contact-key {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .contact-val {
+      font-weight: 500;
+      color: var(--ink);
+    }
+
+    .contact-val:hover {
+      color: var(--accent);
+      text-decoration: underline;
+    }
+
+    /* Footer */
     footer {
       border-top: 1px solid var(--border);
-      padding: 32px 0; text-align: center; color: var(--muted); font-size: 0.86rem;
+      padding: 28px 0;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    .footer-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
     }
 
     @media (max-width: 860px) {
-      .grid-3, .steps { grid-template-columns: 1fr; }
-      .nav-links { display: none; }
-      .hero { padding: 56px 0 40px; }
+      .hero-grid,
+      .project-row,
+      .approach-grid,
+      .contact-grid {
+        grid-template-columns: 1fr;
+        gap: 28px;
+      }
+
+      .hero {
+        padding: 48px 0;
+      }
+
+      .section,
+      .contact-section {
+        padding: 52px 0;
+      }
+
+      .container {
+        padding: 0 20px;
+      }
+
+      .nav-links {
+        gap: 18px;
+        font-size: 0.86rem;
+      }
     }
   </style>
 </head>
 <body>
-  <nav>
-    <div class="container nav-inner">
-      <div class="brand"><span class="brand-dot"></span> WebMini 24H</div>
-      <div class="nav-links">
-        <a href="#demos">Xem Mẫu Thật</a>
-        <a href="#pricing">Bảng Giá</a>
-        <a href="#process">Quy Trình</a>
-      </div>
-      <a href="#contact" class="btn btn-primary" style="padding: 9px 16px; font-size: 0.88rem;">Đặt Làm Ngay</a>
-    </div>
-  </nav>
-
-  <header class="hero container">
-    <div class="badge">● Nhận làm & bàn giao trong 24 giờ — Không hài lòng không thu tiền</div>
-    <h1>Làm <span class="gradient-text">Menu QR, Bio Link &amp; Web Bán Hàng</span> Đẹp Mắt Chỉ Từ 199K</h1>
-    <p>Giải pháp website gọn nhẹ, load siêu nhanh trên điện thoại cho quán Cafe, tiệm Spa/Nail, Shop Online và KOC. Trả tiền 1 lần, không tốn phí duy trì hàng tháng.</p>
-    <div class="hero-actions">
-      <a href="#demos" class="btn btn-primary">Xem 3 Mẫu Dùng Thử Ngay ↓</a>
-      <a href="#pricing" class="btn btn-ghost">Xem Bảng Giá Chi Tiết</a>
-    </div>
-    <div class="trust-row">
-      <div class="trust-item"><span class="check">✓</span> Xem bản chạy thử trước khi trả tiền</div>
-      <div class="trust-item"><span class="check">✓</span> Miễn phí hosting trọn đời (link HTTPS)</div>
-      <div class="trust-item"><span class="check">✓</span> Tặng kèm mã QR in sẵn độ nét cao</div>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#" class="brand">Nguyễn Minh Tâm</a>
+      <nav class="nav-links" aria-label="Điều hướng chính">
+        <a href="#work">Dự án</a>
+        <a href="#approach">Cách làm việc</a>
+        <a href="#contact">Liên hệ</a>
+      </nav>
     </div>
   </header>
 
-  <section id="demos" class="container">
-    <div class="section-head">
-      <h2>3 Mẫu Sản Phẩm Chạy Thật (Bấm Bấm Thử Được Luôn)</h2>
-      <p>Tất cả đều tương thích 100% điện thoại, có thể tùy biến màu sắc, logo, bảng giá và thông tin riêng của bạn.</p>
-    </div>
-    <div class="grid-3">
-      <article class="card">
-        <div class="demo-preview preview-cafe">
-          <span class="demo-tag">F&amp;B / Quán Cafe / Trà Sữa</span>
-          <div>
-            <div class="demo-mock-title">Mộc Coffee &amp; Tea</div>
-            <div class="demo-mock-sub">Menu QR chọn món + tính tiền + gửi đơn Zalo</div>
+  <main>
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <p class="mono-caption">TP. Hồ Chí Minh — Web Design &amp; Frontend</p>
+          <h1>Thiết kế giao diện web sạch, rõ ràng và dễ dùng trên mọi màn hình.</h1>
+          <p class="hero-bio">
+            Mình là Nguyễn Minh Tâm, sinh viên năm cuối ngành Công nghệ Thông tin (ĐH KHTN TP.HCM). Mình tập trung vào bố cục tinh gọn, khả năng đọc trên di động và dựng trực tiếp thành sản phẩm chạy thật bằng HTML, CSS, JavaScript.
+          </p>
+          <div class="hero-actions">
+            <a href="#work" class="btn-dark">Xem dự án</a>
+            <a href="https://github.com/Daituongtom" target="_blank" rel="noopener" class="link-underlined">GitHub &#8599;</a>
+            <a href="mailto:minhtam30462@gmail.com" class="link-underlined">Gửi Email</a>
           </div>
         </div>
-        <div class="card-body">
-          <h3>Menu QR Đặt Món Thông Minh</h3>
-          <p>Khách quét QR tại bàn hoặc bấm link trên Facebook/TikTok để xem menu, chọn size/topping và gửi đơn thẳng về Zalo chủ quán.</p>
-          <ul class="feature-list">
-            <li>• Lọc danh mục món siêu mượt</li>
-            <li>• Giỏ hàng tự cộng tổng tiền</li>
-            <li>• Tặng file mã QR sẵn sàng in để bàn</li>
-          </ul>
-          <a href="demo-cafe.html" class="btn btn-primary" style="width:100%">Trải Nghiệm Mẫu Cafe →</a>
-        </div>
-      </article>
 
-      <article class="card">
-        <div class="demo-preview preview-spa">
-          <span class="demo-tag">Spa / Nail / Dịch Vụ Cá Nhân</span>
-          <div>
-            <div class="demo-mock-title">Luna Beauty &amp; Nail</div>
-            <div class="demo-mock-sub">Landing Page bảng giá + đặt lịch 1 chạm</div>
+        <aside class="spec-card" aria-label="Thông tin tóm tắt">
+          <div class="spec-row">
+            <span class="spec-label">Học vấn</span>
+            <span class="spec-value">CNTT, ĐH KHTN TP.HCM (2022 – 2026)</span>
+          </div>
+          <div class="spec-row">
+            <span class="spec-label">Ngoại ngữ</span>
+            <span class="spec-value">IELTS 6.5</span>
+          </div>
+          <div class="spec-row">
+            <span class="spec-label">Công cụ</span>
+            <span class="spec-value">Figma, Canva, HTML/CSS/JS, Python</span>
+          </div>
+          <div class="spec-row">
+            <span class="spec-label">Sẵn sàng</span>
+            <span class="spec-value">Part-time / Remote</span>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section id="work" class="section">
+      <div class="container">
+        <div class="section-header">
+          <h2 class="section-title">Dự án tiêu biểu</h2>
+          <p class="section-note">Bốn giao diện web mẫu chạy trực tiếp, tối ưu cho màn hình di động và máy tính.</p>
+        </div>
+
+        <div class="project-list">
+          <article class="project-row">
+            <a href="demo-cafe.html" class="project-media">
+              <img src="images/cafe-hero.jpg" alt="Mộc Roastery — Giao diện thực đơn điện tử cho quán cà phê" />
+            </a>
+            <div>
+              <p class="project-meta">01 / F&amp;B — WEB MENU &amp; ĐẶT MÓN</p>
+              <h3 class="project-title">Mộc Roastery</h3>
+              <p class="project-desc">
+                Thiết kế thực đơn điện tử tại bàn thay thế file PDF khó đọc. Phân cấp danh mục rõ ràng, thao tác tăng giảm số lượng vừa tầm ngón tay cái và tự động tổng hợp ghi chú đơn hàng để khách gửi nhanh cho quán.
+              </p>
+              <div class="project-tags">
+                <span class="tag-item">Mobile-first UI</span>
+                <span class="tag-item">Lọc danh mục</span>
+                <span class="tag-item">Giỏ hàng JS</span>
+              </div>
+              <a href="demo-cafe.html" class="project-cta">Xem bản chạy thử &#8594;</a>
+            </div>
+          </article>
+
+          <article class="project-row">
+            <a href="demo-shop.html" class="project-media">
+              <img src="images/spa-hero.jpg" alt="Lụa Beauty Studio — Trang bảng giá và đặt lịch dịch vụ" />
+            </a>
+            <div>
+              <p class="project-meta">02 / SPA &amp; NAIL — BẢNG GIÁ &amp; ĐẶT LỊCH</p>
+              <h3 class="project-title">Lụa Beauty Studio</h3>
+              <p class="project-desc">
+                Thay thế việc gửi nhiều ảnh bảng giá rời rạc qua tin nhắn bằng một trang trình bày dịch vụ nhẹ nhàng. Tích hợp bảng giá có cấu trúc, bộ chọn khung giờ trực quan và xác nhận lịch hẹn tại chỗ.
+              </p>
+              <div class="project-tags">
+                <span class="tag-item">Bảng giá gọn</span>
+                <span class="tag-item">Đặt lịch hẹn</span>
+                <span class="tag-item">Editorial UI</span>
+              </div>
+              <a href="demo-shop.html" class="project-cta">Xem bản chạy thử &#8594;</a>
+            </div>
+          </article>
+
+          <article class="project-row">
+            <a href="demo-bio.html" class="project-media">
+              <img src="images/desk-hero.jpg" alt="Minh Anh — Trang danh mục góc làm việc tối giản" />
+            </a>
+            <div>
+              <p class="project-meta">03 / CREATOR — MICRO-SITE &amp; DANH MỤC</p>
+              <h3 class="project-title">Minh Anh — Góc làm việc</h3>
+              <p class="project-desc">
+                Trang micro-site dạng danh mục thay thế các trang bio chật chội quảng cáo. Tối ưu tốc độ mở trang, tìm kiếm nhanh theo mã hoặc tên món đồ với giao diện nền sáng dễ đọc.
+              </p>
+              <div class="project-tags">
+                <span class="tag-item">Lookbook Layout</span>
+                <span class="tag-item">Tìm kiếm tức thì</span>
+                <span class="tag-item">Zero Bloat</span>
+              </div>
+              <a href="demo-bio.html" class="project-cta">Xem bản chạy thử &#8594;</a>
+            </div>
+          </article>
+
+          <article class="project-row">
+            <a href="data-cleaner.html" class="project-media" aria-label="Mở ứng dụng DataFlow Utility">
+              <div class="df-preview">
+                <div class="df-bar">
+                  <span>dataflow_pipeline.py</span>
+                  <span>CSV / JSON Cleaner</span>
+                </div>
+                <table class="df-table" aria-hidden="true">
+                  <thead>
+                    <tr>
+                      <th>name</th>
+                      <th>email</th>
+                      <th>phone</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td>Nguyen Minh Tam</td>
+                      <td>minhtam30462@gmail.com</td>
+                      <td>+84934589867</td>
+                    </tr>
+                    <tr>
+                      <td>Tran Van An</td>
+                      <td>an.tran@company.vn</td>
+                      <td>+84912345678</td>
+                    </tr>
+                  </tbody>
+                </table>
+                <div class="df-code" aria-hidden="true">
+                  <div><span class="kw">import</span> pandas <span class="kw">as</span> pd</div>
+                  <div>df = pd.read_csv(<span style="color:#A7F3D0">"input.csv"</span>)</div>
+                  <div>df = df.drop_duplicates().fillna(<span style="color:#A7F3D0">"N/A"</span>)</div>
+                </div>
+              </div>
+            </a>
+            <div>
+              <p class="project-meta">04 / WEB APP — HTML, JS &amp; PYTHON</p>
+              <h3 class="project-title">DataFlow Utility</h3>
+              <p class="project-desc">
+                Công cụ web chạy trực tiếp trên trình duyệt giúp làm sạch dữ liệu CSV/JSON lộn xộn (chuẩn hóa họ tên, số điện thoại +84, lọc trùng lặp, kiểm tra email lỗi) và sinh sẵn mã Python (pandas) tương ứng.
+              </p>
+              <div class="project-tags">
+                <span class="tag-item">Vanilla JavaScript</span>
+                <span class="tag-item">Python / pandas</span>
+                <span class="tag-item">Utility UI</span>
+              </div>
+              <a href="data-cleaner.html" class="project-cta">Mở ứng dụng &#8594;</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="approach" class="section">
+      <div class="container">
+        <div class="section-header">
+          <h2 class="section-title">Cách tiếp cận thiết kế</h2>
+          <p class="section-note">Tập trung vào tính sử dụng thực tế thay vì hiệu ứng thừa.</p>
+        </div>
+
+        <div class="approach-grid">
+          <div class="approach-col">
+            <div class="approach-num">01</div>
+            <h3>Bố cục &amp; Thứ bậc chữ</h3>
+            <p>Phân cấp rõ ràng giữa tiêu đề, thông số và nội dung chính; sử dụng khoảng trắng hợp lý để người xem nắm bắt thông tin ngay trong vài giây đầu.</p>
+          </div>
+          <div class="approach-col">
+            <div class="approach-num">02</div>
+            <h3>Thiết kế ưu tiên di động</h3>
+            <p>Mọi nút bấm, thanh điều hướng và form nhập liệu được căn chỉnh vừa tầm tay trên điện thoại trước khi mở rộng sang bố cục nhiều cột trên màn hình lớn.</p>
+          </div>
+          <div class="approach-col">
+            <div class="approach-num">03</div>
+            <h3>Dựng sản phẩm chạy thật</h3>
+            <p>Chuyển hóa trực tiếp từ bản thiết kế Figma hoặc Canva thành mã HTML, CSS, JavaScript gọn nhẹ, dễ bảo trì và triển khai nhanh lên trình duyệt.</p>
           </div>
         </div>
-        <div class="card-body">
-          <h3>Landing Page Bảng Giá &amp; Đặt Lịch</h3>
-          <p>Thay vì gửi cả chục tấm ảnh bảng giá mờ nhòe trong inbox, gửi 1 đường link chuyên nghiệp giúp khách xem dịch vụ và chốt lịch ngay.</p>
-          <ul class="feature-list">
-            <li>• Hiển thị bảng giá rõ ràng, sang trọng</li>
-            <li>• Form chọn dịch vụ &amp; khung giờ hẹn</li>
-            <li>• Tích hợp nút gọi, Zalo, Google Maps</li>
-          </ul>
-          <a href="demo-shop.html" class="btn btn-primary" style="width:100%">Trải Nghiệm Mẫu Spa →</a>
-        </div>
-      </article>
+      </div>
+    </section>
 
-      <article class="card">
-        <div class="demo-preview preview-bio">
-          <span class="demo-tag">KOC / TikToker / Shop Online</span>
-          <div>
-            <div class="demo-mock-title">@minhanh.review</div>
-            <div class="demo-mock-sub">Trang Bio Link + Link Affiliate không quảng cáo</div>
+    <section id="contact" class="contact-section">
+      <div class="container contact-grid">
+        <div>
+          <h2 class="section-title">Liên hệ</h2>
+          <p class="contact-lead">
+            Mình sẵn sàng trao đổi về cơ hội cộng tác thiết kế giao diện web và frontend theo hình thức Part-time / Remote.
+          </p>
+        </div>
+
+        <div class="contact-list">
+          <div class="contact-item">
+            <span class="contact-key">Email</span>
+            <a href="mailto:minhtam30462@gmail.com" class="contact-val">minhtam30462@gmail.com</a>
+          </div>
+          <div class="contact-item">
+            <span class="contact-key">Điện thoại / Zalo</span>
+            <a href="tel:+84934589867" class="contact-val">0934 589 867</a>
+          </div>
+          <div class="contact-item">
+            <span class="contact-key">GitHub</span>
+            <a href="https://github.com/Daituongtom" target="_blank" rel="noopener" class="contact-val">github.com/Daituongtom &#8599;</a>
+          </div>
+          <div class="contact-item">
+            <span class="contact-key">Messenger</span>
+            <a href="https://m.me/100081874843503" target="_blank" rel="noopener" class="contact-val">m.me/100081874843503 &#8599;</a>
           </div>
         </div>
-        <div class="card-body">
-          <h3>Trang Bio Link Cá Nhân Cao Cấp</h3>
-          <p>Gom toàn bộ Shopee, TikTok Shop, Facebook, Zalo và sản phẩm nổi bật vào 1 link gắn tiểu sử. Đẹp hơn Linktree, không tốn phí tháng.</p>
-          <ul class="feature-list">
-            <li>• Giao diện chuẩn thương hiệu riêng</li>
-            <li>• Ô tìm kiếm mã sản phẩm affiliate</li>
-            <li>• Tốc độ mở dưới 1 giây trên 4G</li>
-          </ul>
-          <a href="demo-bio.html" class="btn btn-primary" style="width:100%">Trải Nghiệm Mẫu Bio →</a>
-        </div>
-      </article>
-    </div>
-  </section>
-
-  <section id="pricing" class="container">
-    <div class="section-head">
-      <h2>Bảng Giá Ưu Đãi Mở Hàng</h2>
-      <p>Chỉ thu tiền sau khi bạn đã xem bản demo hoàn chỉnh và hoàn toàn ưng ý.</p>
-    </div>
-    <div class="grid-3">
-      <div class="pricing-card">
-        <h3>Gói Bio Link Cá Nhân</h3>
-        <div class="price">199.000đ <span>/ trọn gói</span></div>
-        <ul class="feature-list">
-          <li>✓ Thiết kế theo màu thương hiệu</li>
-          <li>✓ Không giới hạn nút bấm &amp; link sản phẩm</li>
-          <li>✓ Có ô tìm kiếm sản phẩm cho KOC</li>
-          <li>✓ Bàn giao trong 6 – 12 tiếng</li>
-        </ul>
-        <a href="#contact" class="btn btn-ghost" style="margin-top:auto">Chọn Gói 199K</a>
       </div>
-
-      <div class="pricing-card featured">
-        <span class="pill-hot">BÁN CHẠY NHẤT</span>
-        <h3>Gói Menu QR / Landing Page</h3>
-        <div class="price">349.000đ <span>/ trọn gói</span></div>
-        <ul class="feature-list">
-          <li>✓ Menu chọn món có giỏ hàng hoặc bảng giá đặt lịch</li>
-          <li>✓ Tích hợp gửi đơn/đặt lịch về Zalo/Messenger</li>
-          <li>✓ Tặng kèm mã QR thiết kế đẹp để in</li>
-          <li>✓ Hỗ trợ sửa nội dung miễn phí 2 lần</li>
-          <li>✓ Bàn giao trong 24 giờ</li>
-        </ul>
-        <a href="#contact" class="btn btn-primary" style="margin-top:auto">Chọn Gói 349K</a>
-      </div>
-
-      <div class="pricing-card">
-        <h3>Gói Theo Yêu Cầu Riêng</h3>
-        <div class="price">499.000đ+ <span>/ dự án</span></div>
-        <ul class="feature-list">
-          <li>✓ Thiết kế riêng cho doanh nghiệp nhỏ / Portfolio CV</li>
-          <li>✓ Kết nối form thu lead tự động về Google Sheets</li>
-          <li>✓ Gắn tên miền riêng (.com / .vn nếu có)</li>
-          <li>✓ Bàn giao trọn bộ mã nguồn</li>
-        </ul>
-        <a href="#contact" class="btn btn-ghost" style="margin-top:auto">Tư Vấn Riêng</a>
-      </div>
-    </div>
-  </section>
-
-  <section id="process" class="container">
-    <div class="section-head">
-      <h2>Quy Trình 4 Bước Siêu Gọn</h2>
-    </div>
-    <div class="steps">
-      <div class="step">
-        <div class="step-num">1</div>
-        <h4>Gửi thông tin</h4>
-        <p>Bạn gửi menu, bảng giá hoặc các đường link cần đưa lên web qua Zalo/Inbox.</p>
-      </div>
-      <div class="step">
-        <div class="step-num">2</div>
-        <h4>Lên bản mẫu</h4>
-        <p>Tôi thiết kế và gửi link chạy thử trực tiếp trên điện thoại trong vòng 6–24h.</p>
-      </div>
-      <div class="step">
-        <div class="step-num">3</div>
-        <h4>Chỉnh sửa ưng ý</h4>
-        <p>Tinh chỉnh màu sắc, chữ nghĩa, giá bán cho đến khi bạn hài lòng 100%.</p>
-      </div>
-      <div class="step">
-        <div class="step-num">4</div>
-        <h4>Bàn giao &amp; Thanh toán</h4>
-        <p>Gửi link chính thức + file QR in ấn. Ưng ý mới chuyển khoản thanh toán.</p>
-      </div>
-    </div>
-  </section>
-
-  <section id="contact" class="container">
-    <div class="cta-box">
-      <h2>Muốn Làm Thử 1 Trang Cho Shop Của Bạn?</h2>
-      <p>Nhắn tin ngay để nhận tư vấn miễn phí. Cam kết không cọc trước — xem bản chạy thật ưng ý mới thanh toán!</p>
-      <div class="hero-actions">
-        <a href="https://m.me/100081874843503" target="_blank" rel="noopener" class="btn btn-primary">Nhắn Messenger Tư Vấn Ngay</a>
-        <a href="https://www.facebook.com/profile.php?id=100081874843503" target="_blank" rel="noopener" class="btn btn-ghost">Xem Facebook Cá Nhân</a>
-      </div>
-    </div>
-  </section>
+    </section>
+  </main>
 
   <footer>
-    <div class="container">© 2026 WebMini 24H — Thiết kế Web Mini, Menu QR &amp; Bio Link Siêu Tốc.</div>
+    <div class="container footer-inner">
+      <span>&copy; 2026 Nguyễn Minh Tâm — TP. Hồ Chí Minh.</span>
+      <span>HTML · CSS · JavaScript</span>
+    </div>
   </footer>
 </body>
 </html>
